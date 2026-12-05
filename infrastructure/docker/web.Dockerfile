@@ -42,7 +42,7 @@ RUN flutter build web --release --no-web-resources-cdn --web-content-hash --csp 
         -exec gzip -9 -k -n {} +
 
 # --- 2. Nginx --------------------------------------------------------------------------
-FROM nginx:1.30-alpine
+FROM nginx:1.31-alpine
 RUN rm -rf /usr/share/nginx/html/* /etc/nginx/conf.d/default.conf
 COPY infrastructure/nginx/snippets/ /etc/nginx/snippets/
 COPY infrastructure/nginx/templates/ /etc/nginx/templates/
